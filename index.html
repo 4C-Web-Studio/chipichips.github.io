@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
   <title>Для тебя 💜🧡</title>
   <style>
-
     * {
       margin: 0;
       padding: 0;
@@ -14,12 +13,22 @@
 
     body {
       min-height: 100vh;
-      background: linear-gradient(135deg, #7C3AED, #F97316);
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
       display: flex;
       justify-content: center;
       align-items: center;
       padding: 16px;
+      background: linear-gradient(135deg, #7C3AED, #F97316);
+      background-size: 400% 400%;
+      animation: smoothGradient 20s ease-in-out infinite alternate;
+    }
+
+    @keyframes smoothGradient {
+      0%   { background-position: 0% 50%; }
+      25%  { background-position: 50% 0%; }
+      50%  { background-position: 100% 50%; }
+      75%  { background-position: 50% 100%; }
+      100% { background-position: 0% 50%; }
     }
 
     .container {
@@ -108,16 +117,171 @@
       0%, 100% { transform: translateY(0) rotate(0deg); }
       50% { transform: translateY(-12px) rotate(6deg); }
     }
+
     .main-text {
-      font-size: clamp(1.1rem, 3vw, 1.6rem);
+      font-size: clamp(1.3rem, 3.5vw, 2rem);
       color: #fff;
       line-height: 1.6;
-      margin-top: 6px;
+      margin-top: 10px;
       padding: 0 4px;
       text-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      min-height: 5em;
       word-break: break-word;
-      overflow-wrap: break-word;
     }
+    .typewriter-cursor {
+      display: inline-block;
+      width: 3px;
+      height: 1.2em;
+      background: #fff;
+      margin-left: 4px;
+      animation: blink 0.7s steps(1) infinite;
+      vertical-align: text-bottom;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    .countdown-box {
+      margin-top: 20px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 30px;
+      padding: 20px 15px;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .countdown-title {
+      font-size: clamp(1rem, 2.5vw, 1.5rem);
+      color: #fff;
+      margin-bottom: 12px;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      font-weight: 500;
+    }
+    .countdown-grid {
+      display: flex;
+      justify-content: center;
+      gap: clamp(12px, 3vw, 30px);
+      flex-wrap: wrap;
+    }
+    .countdown-item {
+      background: rgba(255,255,255,0.15);
+      border-radius: 20px;
+      padding: 10px 16px;
+      min-width: 70px;
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .countdown-number {
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      font-weight: 700;
+      color: #fff;
+      text-shadow: 0 0 20px rgba(251, 146, 60, 0.4);
+      line-height: 1.2;
+    }
+    .countdown-label {
+      font-size: clamp(0.7rem, 1.5vw, 1rem);
+      color: rgba(255,255,255,0.8);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .carousel-container {
+      position: relative;
+      width: 100%;
+      max-width: 500px;
+      margin: 20px auto 0;
+      overflow: hidden;
+      border-radius: 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      aspect-ratio: 1 / 1;
+      background: rgba(255,255,255,0.1);
+    }
+    .carousel-track {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+      height: 100%;
+    }
+    .carousel-slide {
+      min-width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      background: rgba(255,255,255,0.05);
+      color: #fff;
+    }
+    .carousel-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255,255,255,0.3);
+      backdrop-filter: blur(4px);
+      border: none;
+      color: #fff;
+      font-size: 2rem;
+      padding: 8px 16px;
+      cursor: pointer;
+      border-radius: 40px;
+      transition: 0.25s;
+      z-index: 10;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .carousel-btn:hover {
+      background: rgba(255,255,255,0.5);
+    }
+    .carousel-btn.prev { left: 10px; }
+    .carousel-btn.next { right: 10px; }
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .carousel-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.3);
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .carousel-dot.active {
+      background: #FB923C;
+      box-shadow: 0 0 15px rgba(251, 146, 60, 0.6);
+    }
+
+    .compliment-box {
+      margin-top: 20px;
+      padding: 15px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+    .compliment-text {
+      font-size: clamp(1.2rem, 3vw, 1.8rem);
+      color: #fff;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      min-height: 3em;
+      padding: 10px 0;
+      transition: all 0.3s;
+    }
+
+    .audio-player {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .audio-player audio { display: none; }
 
     .reasons-list {
       display: grid;
@@ -148,79 +312,34 @@
       flex-shrink: 0;
     }
 
-    .photo-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: clamp(12px, 2.5vw, 25px);
-      margin-top: 6px;
-    }
-    .photo-placeholder {
-      aspect-ratio: 1 / 1;
-      background: rgba(255, 255, 255, 0.2);
-      border-radius: clamp(20px, 4vw, 35px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: clamp(2.5rem, 8vw, 5rem);
-      color: #fff;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
-      transition: 0.25s;
-      cursor: pointer;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-    }
-    .photo-placeholder:hover {
-      transform: scale(1.03);
-      background: rgba(255, 255, 255, 0.35);
-    }
-    .photo-placeholder img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .photo-grid .caption {
-      margin-top: 12px;
-      color: #fff;
-      font-size: clamp(0.8rem, 1.8vw, 1rem);
-      opacity: 0.85;
-      grid-column: 1 / -1;
-      text-align: center;
-      text-shadow: 0 2px 6px rgba(0,0,0,0.2);
-      word-break: break-word;
-    }
-    code {
-      background: rgba(255,255,255,0.2);
-      padding: 2px 8px;
-      border-radius: 8px;
-      font-size: 0.85em;
-      word-break: break-all;
-    }
-
-    .final-btn {
-      margin-top: clamp(24px, 5vw, 45px);
+    .btn {
       background: linear-gradient(135deg, #FB923C, #F97316);
       border: none;
-      padding: clamp(14px, 2.5vw, 22px) clamp(28px, 6vw, 60px);
+      padding: clamp(12px, 2vw, 18px) clamp(24px, 5vw, 40px);
       border-radius: 60px;
-      font-size: clamp(1.1rem, 2.6vw, 1.5rem);
-      font-weight: 700;
+      font-size: clamp(1rem, 2.2vw, 1.3rem);
+      font-weight: 600;
       color: #fff;
       cursor: pointer;
       box-shadow: 0 10px 25px rgba(249, 115, 22, 0.5);
       transition: 0.25s;
       letter-spacing: 0.03em;
-      width: 100%;
-      max-width: 420px;
-      margin-left: auto;
-      margin-right: auto;
-      display: block;
       border: 1px solid rgba(255, 255, 255, 0.3);
-      word-break: break-word;
+      display: inline-block;
+      margin: 8px 4px;
     }
-    .final-btn:hover {
+    .btn:hover {
       transform: scale(1.04);
       box-shadow: 0 15px 35px rgba(249, 115, 22, 0.7);
+    }
+    .btn-secondary {
+      background: rgba(255,255,255,0.2);
+      backdrop-filter: blur(4px);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.35);
     }
 
     .modal-overlay {
@@ -235,9 +354,7 @@
       z-index: 1000;
       padding: 16px;
     }
-    .modal-overlay.open {
-      display: flex;
-    }
+    .modal-overlay.open { display: flex; }
 
     .modal-box {
       max-width: 650px;
@@ -293,7 +410,7 @@
       border-radius: 4px;
     }
 
-    .modal-box p {
+    .modal-box .modal-text {
       font-size: clamp(1.1rem, 2.5vw, 1.4rem);
       line-height: 1.8;
       margin-bottom: 25px;
@@ -305,9 +422,9 @@
       font-style: italic;
       word-break: break-word;
       overflow-wrap: break-word;
+      min-height: 8em;
     }
-
-    .modal-box p::first-letter {
+    .modal-box .modal-text::first-letter {
       font-size: 2.5em;
       font-weight: 700;
       color: #7C3AED;
@@ -362,31 +479,15 @@
         flex: 1 0 auto;
         min-width: 80px;
       }
-      .reasons-list {
-        grid-template-columns: 1fr;
-      }
-      .photo-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .modal-box {
-        padding: 30px 18px;
-      }
-      .modal-box::before {
-        font-size: 3rem;
-        top: -24px;
-      }
-      .modal-box p {
-        padding: 0 4px;
-      }
+      .reasons-list { grid-template-columns: 1fr; }
+      .carousel-container { max-width: 100%; }
+      .modal-box { padding: 30px 18px; }
+      .modal-box::before { font-size: 3rem; top: -24px; }
+      .countdown-grid { gap: 10px; }
+      .countdown-item { min-width: 55px; padding: 8px 12px; }
     }
-
     @media (min-width: 601px) and (max-width: 900px) {
-      .reasons-list {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .photo-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
+      .reasons-list { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
 </head>
@@ -405,11 +506,43 @@
 
     <div id="page-home" class="page active">
       <div class="big-heart">❤️</div>
-      <p class="main-text">
-        Это просто напоминание о том, <br />
-        как сильно я тебя люблю. <br />
-        Ты - лучшее, что случалось со мной.
+      <p class="main-text" id="homeText">
+        <span id="homeTarget"></span><span class="typewriter-cursor"></span>
       </p>
+
+      <div class="countdown-box">
+        <div class="countdown-title">⏳ До нашего дня осталось:</div>
+        <div class="countdown-grid" id="countdownGrid">
+          <div class="countdown-item">
+            <div class="countdown-number" id="days">00</div>
+            <div class="countdown-label">Дней</div>
+          </div>
+          <div class="countdown-item">
+            <div class="countdown-number" id="hours">00</div>
+            <div class="countdown-label">Часов</div>
+          </div>
+          <div class="countdown-item">
+            <div class="countdown-number" id="minutes">00</div>
+            <div class="countdown-label">Минут</div>
+          </div>
+          <div class="countdown-item">
+            <div class="countdown-number" id="seconds">00</div>
+            <div class="countdown-label">Секунд</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="compliment-box">
+        <div class="compliment-text" id="complimentDisplay">💬 Нажми кнопку, чтобы увидеть мои мысли</div>
+        <button class="btn" id="complimentBtn">✨ Люблю тебя</button>
+      </div>
+
+      <div class="audio-player">
+        <audio id="voicePlayer" preload="auto">
+          <source src="voice.mp3" type="audio/mpeg">
+        </audio>
+        <button class="btn btn-secondary" id="playVoiceBtn">▶️ Услышать мой голос</button>
+      </div>
     </div>
 
     <div id="page-reasons" class="page">
@@ -421,7 +554,7 @@
         <div class="reason-item"><span>🧠</span> Твой интеллект</div>
         <div class="reason-item"><span>❤️</span> Твоё сердце</div>
         <div class="reason-item"><span>🌟</span> Ты вдохновляешь</div>
-        <div class="reason-item"><span>🫶</span> Ты - моя опора</div>
+        <div class="reason-item"><span>🫶</span> Ты — моя опора</div>
       </div>
       <p style="color:#fff; margin-top: 18px; font-size: clamp(1rem, 2.2vw, 1.2rem); text-shadow: 0 2px 6px rgba(0,0,0,0.15); word-break: break-word;">
         …и это лишь самая малая часть 💕
@@ -429,39 +562,39 @@
     </div>
 
     <div id="page-photos" class="page">
-      <div class="photo-grid">
-        <div class="photo-placeholder">
-            <img src="photo1.jpg" alt="Наше фото 1">
+      <div class="carousel-container">
+        <div class="carousel-track" id="carouselTrack">
+          <div class="carousel-slide">
+            <img src="photo1.jpg" alt="...">
+          </div>
+          <div class="carousel-slide">
+            <img src="foto2.jpg" alt="...">
+          </div>
+          <div class="carousel-slide">
+            <img src="foto3.jpg" alt="...">
+          </div>
+          <div class="carousel-slide">
+            <img src="foto4.jpg" alt="...">
+          </div>
         </div>
-        <div class="photo-placeholder">
-            <img src="foto2.jpg" alt="Наше фото 2">
-        </div>
-        <div class="photo-placeholder">
-            <img src="foto3.jpg" alt="Наше фото 3">
-        </div>
-        <div class="photo-placeholder">
-            <img src="foto4.jpg" alt="Наше фото 4">
-        </div>
+        <button class="carousel-btn prev" id="prevSlide">‹</button>
+        <button class="carousel-btn next" id="nextSlide">›</button>
       </div>
-      <p class="caption">
+      <div class="carousel-dots" id="carouselDots"></div>
+      <p style="color:#fff; margin-top: 12px; opacity:0.8; font-size: 0.9rem;">
       </p>
     </div>
 
-
-    <button class="final-btn" id="loveLetterBtn">💌 Жмякни на моё сердце</button>
+    <button class="btn" id="loveLetterBtn" style="width:100%; max-width:420px; margin-top:30px;">💌 Жмякни на моё сердце</button>
   </div>
 
   <div class="modal-overlay" id="loveModal">
     <div class="modal-box">
       <h2>Моей единственной и самой любимой</h2>
       <div class="divider"></div>
-      <p>
-        Я не устану повторять, ты - смысл каждого моего дня. <br /><br />
-        Ты - единственный свет в бренной и тёмной жизни. <br />
-        С тобой я обрёл счастье. <br />
-        Только с тобой я чувствую себя живым. <br /><br />
-        Я могу быть не прав и извиняюсь за это. Спасибо, что ты есть. Я люблю тебя больше, чем можно выразить словами.
-      </p>
+      <div class="modal-text" id="modalTextContainer">
+        <span id="modalTarget"></span><span class="typewriter-cursor" id="modalCursor"></span>
+      </div>
       <button class="modal-close" id="closeModal">Закрыть</button>
     </div>
   </div>
@@ -484,24 +617,205 @@
 
     const tabs = document.querySelectorAll('.tab-btn');
     const pageIds = ['page-home', 'page-reasons', 'page-photos'];
+    const homeTarget = document.getElementById('homeTarget');
+    let homeTypingTimer = null;
+    let homeCharIndex = 0;
+    const homeFullText = "Это просто напоминание о том, как сильно я тебя люблю. Ты — лучшее, что случалось со мной.";
+
+    function typeHomeText() {
+      if (homeCharIndex < homeFullText.length) {
+        homeTarget.textContent += homeFullText.charAt(homeCharIndex);
+        homeCharIndex++;
+        homeTypingTimer = setTimeout(typeHomeText, 60);
+      }
+    }
+
+    function resetAndTypeHome() {
+      if (homeTypingTimer) clearTimeout(homeTypingTimer);
+      homeTarget.textContent = '';
+      homeCharIndex = 0;
+      typeHomeText();
+    }
+
     tabs.forEach(btn => {
       btn.addEventListener('click', function() {
         tabs.forEach(b => b.classList.remove('active'));
         this.classList.add('active');
+
+        const targetId = this.dataset.page;
         pageIds.forEach(id => {
           const el = document.getElementById(id);
           if (el) el.classList.remove('active');
         });
-        const target = document.getElementById(this.dataset.page);
-        if (target) target.classList.add('active');
+        const targetPage = document.getElementById(targetId);
+        if (targetPage) targetPage.classList.add('active');
+
+        if (targetId === 'page-home') {
+          resetAndTypeHome();
+        }
       });
     });
+
+    window.addEventListener('load', resetAndTypeHome);
+
+    const targetDate = new Date(2026, 6, 21, 0, 0, 0); 
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const diff = targetDate.getTime() - now;
+
+      if (diff <= 0) {
+        document.getElementById('countdownGrid').innerHTML = 
+          '<div class="countdown-item" style="grid-column: 1 / -1; padding: 20px;">' +
+          '<div class="countdown-number" style="font-size: 2rem;">❤️ С НАШИМ ДНЁМ, ЛЮБИМАЯ! ❤️</div>' +
+          '</div>';
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+      document.getElementById('days').textContent = String(days).padStart(2, '0');
+      document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    const compliments = [
+      "Ты - самая красивая девушка, которую я когда-либо видел.",
+      "Твой смех - лучшее, что я слышал.",
+      "Ты делаешь мою жизнь ярче и счастливее.",
+      "Я готов утонуть в твоих глазках.",
+      "Ты вдохновляешь меня жить и стараться каждый день.",
+      "С тобой я чувствую себя дома.",
+      "Твоя радость согревает меня даже в холодные дни.",
+      "Ты - мой самый дорогой, близкий и родной человек."
+    ];
+
+    const complimentDisplay = document.getElementById('complimentDisplay');
+    const complimentBtn = document.getElementById('complimentBtn');
+
+    complimentBtn.addEventListener('click', function() {
+      const randomIndex = Math.floor(Math.random() * compliments.length);
+      complimentDisplay.textContent = '💖 ' + compliments[randomIndex];
+      complimentDisplay.style.transform = 'scale(1.05)';
+      setTimeout(() => complimentDisplay.style.transform = 'scale(1)', 200);
+    });
+
+    const voicePlayer = document.getElementById('voicePlayer');
+    const playVoiceBtn = document.getElementById('playVoiceBtn');
+
+    playVoiceBtn.addEventListener('click', function() {
+      if (voicePlayer.paused) {
+        voicePlayer.play()
+          .then(() => {
+            playVoiceBtn.textContent = '⏸️ Пауза';
+          })
+          .catch(() => {
+            alert('Не удалось воспроизвести. Убедитесь, что файл voice.mp3 лежит рядом с index.html.');
+          });
+      } else {
+        voicePlayer.pause();
+        playVoiceBtn.textContent = '▶️ Воспроизвести голосовое';
+      }
+    });
+
+    voicePlayer.addEventListener('ended', function() {
+      playVoiceBtn.textContent = '▶️ Воспроизвести голосовое';
+    });
+
+    const track = document.getElementById('carouselTrack');
+    const slides = track.querySelectorAll('.carousel-slide');
+    const totalSlides = slides.length;
+    let currentSlide = 0;
+
+    const dotsContainer = document.getElementById('carouselDots');
+    for (let i = 0; i < totalSlides; i++) {
+      const dot = document.createElement('button');
+      dot.classList.add('carousel-dot');
+      if (i === 0) dot.classList.add('active');
+      dot.dataset.index = i;
+      dot.addEventListener('click', () => goToSlide(i));
+      dotsContainer.appendChild(dot);
+    }
+
+    function goToSlide(index) {
+      if (index < 0) index = totalSlides - 1;
+      if (index >= totalSlides) index = 0;
+      currentSlide = index;
+      track.style.transform = `translateX(-${currentSlide * 100}%)`;
+      document.querySelectorAll('.carousel-dot').forEach((dot, i) => {
+        dot.classList.toggle('active', i === currentSlide);
+      });
+    }
+
+    document.getElementById('prevSlide').addEventListener('click', () => goToSlide(currentSlide - 1));
+    document.getElementById('nextSlide').addEventListener('click', () => goToSlide(currentSlide + 1));
+
+    let startX = 0, isDragging = false;
+    track.addEventListener('touchstart', (e) => {
+      startX = e.touches[0].clientX;
+      isDragging = true;
+    });
+    track.addEventListener('touchmove', (e) => {
+      if (!isDragging) return;
+      const diff = startX - e.touches[0].clientX;
+      if (Math.abs(diff) > 50) {
+        if (diff > 0) goToSlide(currentSlide + 1);
+        else goToSlide(currentSlide - 1);
+        isDragging = false;
+      }
+    });
+    track.addEventListener('touchend', () => { isDragging = false; });
 
     const modalOverlay = document.getElementById('loveModal');
     const openBtn = document.getElementById('loveLetterBtn');
     const closeBtn = document.getElementById('closeModal');
-    function openModal() { modalOverlay.classList.add('open'); }
-    function closeModal() { modalOverlay.classList.remove('open'); }
+    const modalTarget = document.getElementById('modalTarget');
+    const modalCursor = document.getElementById('modalCursor');
+    let modalTypingTimer = null;
+    let modalCharIndex = 0;
+    const modalFullText = 
+      "Я не устану повторять, ты - смысл каждого моего дня.\n\n" +
+      "Ты - единственный свет в бренной и тёмной жизни.\n" +
+      "С тобой я обрёл счастье.\n" +
+      "Только с тобой я чувствую себя живым.\n\n" +
+      "Я могу быть не прав и бесконечно извиняюсь за это. Спасибо, что ты есть. Я люблю тебя больше, чем можно выразить словами.";
+
+    function typeModalText() {
+      if (modalCharIndex < modalFullText.length) {
+        modalTarget.textContent += modalFullText.charAt(modalCharIndex);
+        modalCharIndex++;
+        modalTypingTimer = setTimeout(typeModalText, 50);
+      } else {
+        if (modalCursor) modalCursor.style.display = 'none';
+      }
+    }
+
+    function resetModalText() {
+      if (modalTypingTimer) clearTimeout(modalTypingTimer);
+      modalTarget.textContent = '';
+      modalCharIndex = 0;
+      if (modalCursor) modalCursor.style.display = 'inline-block';
+    }
+
+    function openModal() {
+      modalOverlay.classList.add('open');
+      resetModalText();
+      setTimeout(typeModalText, 400);
+    }
+
+    function closeModal() {
+      modalOverlay.classList.remove('open');
+      if (modalTypingTimer) clearTimeout(modalTypingTimer);
+      resetModalText();
+    }
+
     openBtn.addEventListener('click', openModal);
     closeBtn.addEventListener('click', closeModal);
     modalOverlay.addEventListener('click', function(e) {
